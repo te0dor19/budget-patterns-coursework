@@ -528,5 +528,26 @@
     "Инвентаризация до уровня файлов внутри двух основных ZIP; внутренние Treasury ZIP и RAR не раскрыты в этом каталоге.",
     "Отдельная копия data_coursework.zip не открывается; каталог получен из копии внутри coursework_project_export.zip.",
     "Содержимое всех Excel и результаты выполнения ноутбуков не проверены."
-  ]
+  ],
+  "context_version": "0.2.0",
+  "files_scope": "historical export, not repository paths",
+  "target_panel": {
+    "baseline_years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "regions": 85,
+    "reported_observations": 340,
+    "target_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "expected_observations": 425,
+    "extension_status": "conditional on coverage validation"
+  }
 }

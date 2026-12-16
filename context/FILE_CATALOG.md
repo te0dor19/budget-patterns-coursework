@@ -1,6 +1,14 @@
 # Каталог материалов проекта
 Дата: 16.12.2026. Использовать как карту источников, а не как доказательство выполнения работы.
-## Верхний уровень
+## Файлы GitHub
+- context/KNOWLEDGE_BASE.md, CURRENT_PROGRESS.md, CHANGELOG.md, FILE_CATALOG.md, METADATA.json, PROJECT_INSTRUCTIONS.txt, SYNC_TEMPLATE.md
+- notebooks/coursework/2_2_sources_budget_patterns_user_style_fixed_v3.ipynb
+- notebooks/archive/2_2_sources_budget_patterns_final.ipynb и 2_2_sources_budget_patterns_user_style_fixed_v2.ipynb
+- notebooks/vrp_htm_to_csv.ipynb
+- docs/WORKFLOW.md, README.md, data/README.md
+
+## Исторический экспорт (не пути GitHub)
+Пути originals/ и PROJECT_CONTEXT.md ниже относятся к архиву экспорта; большие исходники и переписка не размещены в GitHub. Отдельный ноутбук «Пункт 2_2 Журавлев Фёдор ИД24-2.ipynb», упомянутый при синхронизации внешней рабочей среде, требует сверки с v3.
 - `PROJECT_CONTEXT.md` — Реконструированная база знаний. Размер: 15,254 байт.
 - `originals/Курсовая ТОБД.zip` — Учебный этап 2.2, версии ноутбуков и образцы источников. Размер: 85,129,375 байт.
 - `originals/История переписки с преподавателем.docx` — Первичный источник замечаний преподавателя ТОБД. Размер: 28,055 байт.
@@ -83,6 +91,7 @@
 - `data_coursework/treasury_2026_09_01.zip` — Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году. (58,225,205 байт).
 
 ## Ограничения
+- Результаты проверок 15.12 восстановлены из сообщений; отдельные протоколы и код массовых проверок не найдены. 
 - Инвентаризация до уровня файлов внутри двух основных ZIP; внутренние Treasury ZIP и RAR не раскрыты в этом каталоге.
 - Отдельная копия data_coursework.zip не открывается; каталог получен из копии внутри coursework_project_export.zip.
 - Содержимое всех Excel и результаты выполнения ноутбуков не проверены.
