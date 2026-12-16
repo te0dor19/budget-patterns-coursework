@@ -10,7 +10,7 @@
 - `fix/region-mapping`
 - `chore/context-sync` — отдельная синхронизация без изменения кода
 
-Актуальные созданные ветки: chore/context-sync, docs/research-methodology, feat/treasury-ingestion, feat/rosstat-ingestion, feat/stage-layer, feat/ods-layer, feat/dds-layer, feat/regional-clustering, feat/pattern-detection, feat/dmt-layer, test/data-quality. Остальные названия выше — примеры. Перед началом работы обновить заранее созданную ветку от main. Постоянные ветки chatgpt/perplexity и develop не нужны для одиночной работы. Если две задачи параллельны, держать их в отдельных ветках; изменения контекста объединять последовательно.
+Актуальные созданные ветки: chore/context-sync, docs/research-methodology, feat/treasury-ingestion, feat/rosstat-ingestion, feat/stage-layer, feat/ods-layer, feat/dds-layer, feat/regional-clustering, feat/pattern-detection, feat/dmt-layer, test/data-quality. Остальные названия выше — примеры. Перед началом работы обновить заранее созданную ветку от main. Постоянные ветки рабочими средами и develop не нужны для одиночной работы. Если две задачи параллельны, держать их в отдельных ветках; изменения контекста объединять последовательно.
 
 ## Цикл работы
 1. Перед сессией: `git switch main`, `git pull --ff-only`, передать ассистенту актуальные context-файлы и нужный код.
