@@ -1,0 +1,532 @@
+{
+  "project": "Курсовая исследование",
+  "snapshot": "2026-12-16",
+  "archive": "coursework_project_export.zip",
+  "files": [
+    {
+      "path": "PROJECT_CONTEXT.md",
+      "bytes": 15254,
+      "description": "Реконструированная база знаний"
+    },
+    {
+      "path": "originals/Курсовая ТОБД.zip",
+      "bytes": 85129375,
+      "description": "Учебный этап 2.2, версии ноутбуков и образцы источников"
+    },
+    {
+      "path": "originals/История переписки с преподавателем.docx",
+      "bytes": 28055,
+      "description": "Первичный источник замечаний преподавателя ТОБД"
+    },
+    {
+      "path": "originals/rosstat_vrp_per_capita_2010_2024.htm",
+      "bytes": 174680,
+      "description": "Исходная таблица ВРП на душу населения"
+    },
+    {
+      "path": "originals/vrp_htm_to_csv.ipynb",
+      "bytes": 8345,
+      "description": "Преобразование HTML в CSV"
+    },
+    {
+      "path": "originals/rosstat_vrp_per_capita.csv",
+      "bytes": 23169,
+      "description": "Производный набор ВРП, широкий формат, 2010–2024"
+    },
+    {
+      "path": "originals/data_coursework.zip",
+      "bytes": 490627238,
+      "description": "Расширенный архив исходных данных; текущая отдельная копия повреждена или неполна"
+    }
+  ],
+  "nested_entries": [
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns-checkpoint.ipynb",
+      "bytes": 45075,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns_final-checkpoint.ipynb",
+      "bytes": 726924,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns_fixed-checkpoint.ipynb",
+      "bytes": 25010,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns_fixed_v2-checkpoint.ipynb",
+      "bytes": 567480,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns_user_style_fixed-checkpoint.ipynb",
+      "bytes": 578371,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns_user_style_fixed_v2-checkpoint.ipynb",
+      "bytes": 638725,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/.ipynb_checkpoints/2_2_sources_budget_patterns_user_style_fixed_v3-checkpoint.ipynb",
+      "bytes": 675313,
+      "format": "ipynb",
+      "description": "История версий; не использовать как основной ноутбук."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/2_2_sources_budget_patterns_final.ipynb",
+      "bytes": 726924,
+      "format": "ipynb",
+      "description": "Этап 2.2: изучение форматов и признаков; v3 — кандидат на рабочую версию, принятие не подтверждено."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/2_2_sources_budget_patterns_user_style_fixed_v2.ipynb",
+      "bytes": 638725,
+      "format": "ipynb",
+      "description": "Этап 2.2: изучение форматов и признаков; v3 — кандидат на рабочую версию, принятие не подтверждено."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/2_2_sources_budget_patterns_user_style_fixed_v3.ipynb",
+      "bytes": 675313,
+      "format": "ipynb",
+      "description": "Этап 2.2: изучение форматов и признаков; v3 — кандидат на рабочую версию, принятие не подтверждено."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/budget_api.json",
+      "bytes": 879244,
+      "format": "json",
+      "description": "Дополнительный источник: реестр соглашений о субсидиях и трансфертах."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/cbr_rates.xml",
+      "bytes": 9518,
+      "format": "xml",
+      "description": "Дополнительный источник: курсы валют Банка России."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Ответственные за разделы.xlsx",
+      "bytes": 12611,
+      "format": "xlsx",
+      "description": "Служебный справочник ответственных за разделы."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 1 - Население.xlsx",
+      "bytes": 712948,
+      "format": "xlsx",
+      "description": "Росстат: Население; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 10 - Инвестиции.xlsx",
+      "bytes": 113659,
+      "format": "xlsx",
+      "description": "Росстат: Инвестиции; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 11 - Организации.xlsx",
+      "bytes": 428266,
+      "format": "xlsx",
+      "description": "Росстат: Организации; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 12 - Промышленное производство.xlsx",
+      "bytes": 287303,
+      "format": "xlsx",
+      "description": "Росстат: Промышленное производство; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 13 - Сельское хозяйство.xlsx",
+      "bytes": 1236060,
+      "format": "xlsx",
+      "description": "Росстат: Сельское хозяйство; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 14 - Строительство.xlsx",
+      "bytes": 458094,
+      "format": "xlsx",
+      "description": "Росстат: Строительство; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 15 - Торговля и услуги населению.xlsx",
+      "bytes": 1226021,
+      "format": "xlsx",
+      "description": "Росстат: Торговля и услуги населению; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 16 - Транспорт.xlsx",
+      "bytes": 412649,
+      "format": "xlsx",
+      "description": "Росстат: Транспорт; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 17 - Информационные и коммуникационные технологии.xlsx",
+      "bytes": 332531,
+      "format": "xlsx",
+      "description": "Росстат: Информационные и коммуникационные технологии; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 18 - Наука и инновации.xlsx",
+      "bytes": 791162,
+      "format": "xlsx",
+      "description": "Росстат: Наука и инновации; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 19 - Финансы.xlsx",
+      "bytes": 732069,
+      "format": "xlsx",
+      "description": "Росстат: Финансы; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 2 - Труд.xlsx",
+      "bytes": 468065,
+      "format": "xlsx",
+      "description": "Росстат: Труд; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 20 - Цены и тарифы.xlsx",
+      "bytes": 511087,
+      "format": "xlsx",
+      "description": "Росстат: Цены и тарифы; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 3 - Уровень жизни населения.xlsx",
+      "bytes": 1300194,
+      "format": "xlsx",
+      "description": "Росстат: Уровень жизни населения; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 4 - Образование.xlsx",
+      "bytes": 572657,
+      "format": "xlsx",
+      "description": "Росстат: Образование; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 5 - Здравоохранение.xlsx",
+      "bytes": 544341,
+      "format": "xlsx",
+      "description": "Росстат: Здравоохранение; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 6 - Культура, отдых и туризм.xlsx",
+      "bytes": 415117,
+      "format": "xlsx",
+      "description": "Росстат: Культура, отдых и туризм; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 7 - Зем ресурсы и охр окр прир среды.xlsx",
+      "bytes": 185089,
+      "format": "xlsx",
+      "description": "Росстат: Зем ресурсы и охр окр прир среды; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 8 - Валовой региональный продукт.xlsx",
+      "bytes": 225626,
+      "format": "xlsx",
+      "description": "Росстат: Валовой региональный продукт; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Раздел 9 - Основные фонды.xlsx",
+      "bytes": 119980,
+      "format": "xlsx",
+      "description": "Росстат: Основные фонды; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat/Содержание.xlsx",
+      "bytes": 12848,
+      "format": "xlsx",
+      "description": "Оглавление разделов Росстата."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat.rar",
+      "bytes": 9293838,
+      "format": "rar",
+      "description": "Исходный архив Росстата; возможное дублирование распакованных Excel."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/rosstat_report.pdf",
+      "bytes": 10274109,
+      "format": "pdf",
+      "description": "Доклад Росстата за январь–август 2026; текстовый источник учебного этапа."
+    },
+    {
+      "archive": "Курсовая ТОБД.zip",
+      "path": "Курсовая ТОБД/data/treasury.zip",
+      "bytes": 58225205,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/budget_api.json",
+      "bytes": 879244,
+      "format": "json",
+      "description": "Дополнительный источник: реестр соглашений о субсидиях и трансфертах."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/cbr_rates.xml",
+      "bytes": 9518,
+      "format": "xml",
+      "description": "Дополнительный источник: курсы валют Банка России."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Ответственные за разделы.xlsx",
+      "bytes": 12611,
+      "format": "xlsx",
+      "description": "Служебный справочник ответственных за разделы."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 1 - Население.xlsx",
+      "bytes": 712948,
+      "format": "xlsx",
+      "description": "Росстат: Население; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 10 - Инвестиции.xlsx",
+      "bytes": 113659,
+      "format": "xlsx",
+      "description": "Росстат: Инвестиции; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 11 - Организации.xlsx",
+      "bytes": 428266,
+      "format": "xlsx",
+      "description": "Росстат: Организации; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 12 - Промышленное производство.xlsx",
+      "bytes": 287303,
+      "format": "xlsx",
+      "description": "Росстат: Промышленное производство; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 13 - Сельское хозяйство.xlsx",
+      "bytes": 1236060,
+      "format": "xlsx",
+      "description": "Росстат: Сельское хозяйство; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 14 - Строительство.xlsx",
+      "bytes": 458094,
+      "format": "xlsx",
+      "description": "Росстат: Строительство; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 15 - Торговля и услуги населению.xlsx",
+      "bytes": 1226021,
+      "format": "xlsx",
+      "description": "Росстат: Торговля и услуги населению; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 16 - Транспорт.xlsx",
+      "bytes": 412649,
+      "format": "xlsx",
+      "description": "Росстат: Транспорт; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 17 - Информационные и коммуникационные технологии.xlsx",
+      "bytes": 332531,
+      "format": "xlsx",
+      "description": "Росстат: Информационные и коммуникационные технологии; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 18 - Наука и инновации.xlsx",
+      "bytes": 791162,
+      "format": "xlsx",
+      "description": "Росстат: Наука и инновации; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 19 - Финансы.xlsx",
+      "bytes": 732069,
+      "format": "xlsx",
+      "description": "Росстат: Финансы; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 2 - Труд.xlsx",
+      "bytes": 468065,
+      "format": "xlsx",
+      "description": "Росстат: Труд; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 20 - Цены и тарифы.xlsx",
+      "bytes": 511087,
+      "format": "xlsx",
+      "description": "Росстат: Цены и тарифы; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 3 - Уровень жизни населения.xlsx",
+      "bytes": 1300194,
+      "format": "xlsx",
+      "description": "Росстат: Уровень жизни населения; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 4 - Образование.xlsx",
+      "bytes": 572657,
+      "format": "xlsx",
+      "description": "Росстат: Образование; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 5 - Здравоохранение.xlsx",
+      "bytes": 544341,
+      "format": "xlsx",
+      "description": "Росстат: Здравоохранение; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 6 - Культура, отдых и туризм.xlsx",
+      "bytes": 415117,
+      "format": "xlsx",
+      "description": "Росстат: Культура, отдых и туризм; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 7 - Зем ресурсы и охр окр прир среды.xlsx",
+      "bytes": 185089,
+      "format": "xlsx",
+      "description": "Росстат: Зем ресурсы и охр окр прир среды; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 8 - Валовой региональный продукт.xlsx",
+      "bytes": 225626,
+      "format": "xlsx",
+      "description": "Росстат: Валовой региональный продукт; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Раздел 9 - Основные фонды.xlsx",
+      "bytes": 119980,
+      "format": "xlsx",
+      "description": "Росстат: Основные фонды; отдельные листы показателей, периоды и единицы проверять."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat/Содержание.xlsx",
+      "bytes": 12848,
+      "format": "xlsx",
+      "description": "Оглавление разделов Росстата."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat.rar",
+      "bytes": 9293838,
+      "format": "rar",
+      "description": "Исходный архив Росстата; возможное дублирование распакованных Excel."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/rosstat_report.pdf",
+      "bytes": 10274109,
+      "format": "pdf",
+      "description": "Доклад Росстата за январь–август 2026; текстовый источник учебного этапа."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/treasury_2021_01_01.zip",
+      "bytes": 83119617,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/treasury_2022_01_01.zip",
+      "bytes": 85479009,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/treasury_2023_01_01.zip",
+      "bytes": 89477286,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/treasury_2024_01_01.zip",
+      "bytes": 87794261,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/treasury_2025_01_01.zip",
+      "bytes": 89299655,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    },
+    {
+      "archive": "data_coursework.zip",
+      "path": "data_coursework/treasury_2026_09_01.zip",
+      "bytes": 58225205,
+      "format": "zip",
+      "description": "Казначейство: архив бюджетной отчетности; дата имени не равна автоматически финансовому году."
+    }
+  ],
+  "limitations": [
+    "Инвентаризация до уровня файлов внутри двух основных ZIP; внутренние Treasury ZIP и RAR не раскрыты в этом каталоге.",
+    "Отдельная копия data_coursework.zip не открывается; каталог получен из копии внутри coursework_project_export.zip.",
+    "Содержимое всех Excel и результаты выполнения ноутбуков не проверены."
+  ]
+}

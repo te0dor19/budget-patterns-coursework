@@ -1,0 +1,25 @@
+# Local data and secrets
+/data/*
+!/data/README.md
+*.zip
+*.7z
+*.rar
+*.dump
+*.backup
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+/outputs/*
+!/outputs/.gitkeep
+/private/
