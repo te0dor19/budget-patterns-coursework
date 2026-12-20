@@ -1,5 +1,10 @@
 # Каталог материалов проекта
 Дата: 16.12.2026. Использовать как карту источников, а не как доказательство выполнения работы.
+## Актуализация STAGE 20.12.2026
+- stage_scripts_2021_2024.zip — готовый комплект SQL/Python для локальной загрузки; в библиотеке проекта.
+- sql/stage/01–05, src/load/load_stage.py, src/requirements-stage.txt, tests/test_stage_preflight.py, docs/STAGE_RUNBOOK.md, docs/stage_preflight.jsonl, docs/stage_preflight_tests.txt, .env.example.
+- Сырые CSV и ZIP остаются вне Git, .env не коммитится.
+
 ## Актуализация 20.12.2026
 - treasury_full_2021_2024.zip — готовый набор 5100 строк, исходные метаданные, код и результаты проверок; сохранен в библиотеке проекта. 
 - treasury_audit_2021_2024.zip — предыдущий аудит; сверены 1020 значений.
