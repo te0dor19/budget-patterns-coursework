@@ -1,5 +1,12 @@
 # Каталог материалов проекта
 Дата: 16.12.2026. Использовать как карту источников, а не как доказательство выполнения работы.
+## Актуализация 20.12.2026
+- treasury_full_2021_2024.zip — готовый набор 5100 строк, исходные метаданные, код и результаты проверок; сохранен в библиотеке проекта. 
+- treasury_audit_2021_2024.zip — предыдущий аудит; сверены 1020 значений.
+- rosstat_data_check_2021_2024.zip — ранее подготовленный набор Росстата; в этом этапе не перепарсен.
+- data_coursework.zip успешно открыт в рабочем окружении (историческое ограничение ниже больше не действует для этого прогона).
+- src/extract_treasury.py, src/requirements-treasury.txt, tests/verify_treasury_output.py, docs/treasury_ingestion.md, docs/evidence/treasury_quality*. 
+
 ## Файлы GitHub
 - context/KNOWLEDGE_BASE.md, CURRENT_PROGRESS.md, CHANGELOG.md, FILE_CATALOG.md, METADATA.json, PROJECT_INSTRUCTIONS.txt, SYNC_TEMPLATE.md
 - notebooks/coursework/2_2_sources_budget_patterns_user_style_fixed_v3.ipynb
