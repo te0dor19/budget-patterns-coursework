@@ -1,0 +1,15 @@
+test_changed_total (__main__.StagePreflightTests.test_changed_total) ... ok
+test_duplicate_key (__main__.StagePreflightTests.test_duplicate_key) ... ok
+test_hash_same_zip_and_csv (__main__.StagePreflightTests.test_hash_same_zip_and_csv) ... ok
+test_nonfinite (__main__.StagePreflightTests.test_nonfinite) ... ok
+test_null_counts (__main__.StagePreflightTests.test_null_counts) ... ok
+test_null_not_zero (__main__.StagePreflightTests.test_null_not_zero) ... ok
+test_real_panels (__main__.StagePreflightTests.test_real_panels) ... ok
+test_rosstat_required_value (__main__.StagePreflightTests.test_rosstat_required_value) ... ok
+test_wrong_header (__main__.StagePreflightTests.test_wrong_header) ... ok
+test_wrong_report_date (__main__.StagePreflightTests.test_wrong_report_date) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.369s
+
+OK
