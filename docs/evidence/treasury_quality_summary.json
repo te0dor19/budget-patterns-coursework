@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "reports": 340,
+  "rows": 5100,
+  "regions": 85,
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "sections": 14,
+  "duplicate_keys": 0,
+  "execution_blank_by_section": {
+    "1400": 317
+  },
+  "absent_rows_by_section": {
+    "0200": 1,
+    "1300": 2
+  },
+  "plan_blank_by_section": {
+    "1400": 93
+  },
+  "max_execution_diff_rub": "0.00",
+  "max_plan_diff_rub": "0.00",
+  "audit_values_matched": 1020,
+  "xlrd_version": "2.0.1"
+}
