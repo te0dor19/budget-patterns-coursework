@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "region_count": 85,
+  "treasury_rows": 5100,
+  "rosstat_rows": 340,
+  "region_years": 340,
+  "exact_treasury_codes": 85,
+  "exact_rosstat_names": 78,
+  "explicit_rosstat_aliases": {
+    "Республика Татарстан": "Республика Татарстан (Татарстан)",
+    "Республика Адыгея": "Республика Адыгея (Адыгея)",
+    "Чувашская Республика": "Чувашская Республика – Чувашия",
+    "Республика Северная Осетия - Алания": "Республика Северная Осетия – Алания",
+    "Кемеровская область": "Кемеровская область – Кузбасс",
+    "Тюменская область": "Тюменская область (без АО)",
+    "Архангельская область": "Архангельская область (без АО)"
+  },
+  "historical_audit_treasury_mapping_matches": 340,
+  "treasury_null_counts": {
+    "executed_rub": 320,
+    "approved_rub": 96
+  },
+  "rosstat_null_counts": {
+    "population_year_end_thousand": 85,
+    "population_annual_mean_thousand": 85,
+    "urban_share_pct": 85,
+    "below_working_age_pct": 85,
+    "above_working_age_pct": 85,
+    "cpi_dec_dec_pct": 0,
+    "fixed_basket_rub": 0,
+    "fixed_basket_relative_rf_pct": 0,
+    "grp_per_capita_rub": 0,
+    "land_area_km2_2021": 0,
+    "density_land_2021_person_km2": 255,
+    "age_0_17_pct": 340,
+    "age_65_plus_pct": 340,
+    "cpi_annual_average_pct": 340
+  },
+  "source_sha256": {
+    "regions_85.csv": "18e0dbe438e24a31615e4a8da81fa8040da1bc2c1614e680ee4c897c1a7629df",
+    "territory_audit_2021_2024.zip": "e03fe27c5f100365caf1fd8ad0f53fc6d0cb83830813ab663fb0dda28113640a",
+    "treasury_full/treasury_expenses.csv": "06ba09c0e716664906b4f9bb0ac37e83ae9e5da2b7bb0a1673016218ade8534e",
+    "project_sources/09-rosstat_data_check_2021_2024.zip": "c6203117ab34bfa039680c496605a355b25d8c5a03e10a611ce1da86b91df5b7"
+  },
+  "sql_server_test": "NOT RUN"
+}
