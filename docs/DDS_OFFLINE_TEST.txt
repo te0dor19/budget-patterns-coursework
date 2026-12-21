@@ -1,0 +1,2 @@
+PASS: 17 DDL tables; 85 regions/8 districts; 5100 budget rows, report dates, 680 totals, NULL 320/96; 340 Rosstat rows, 4760 indicator facts, 1700 NULL; 14 indicator mappings; 2 territory exclusions.
+NOT EXECUTED: PostgreSQL DDL, transactions, 22 DQ checks, idempotency, actual scope guard and model triggers.
