@@ -1,0 +1,13 @@
+test_contract (__main__.Contract.test_contract) ... ok
+test_feature_transform_domain (__main__.Contract.test_feature_transform_domain) ... ok
+test_input_hash_changes (__main__.Contract.test_input_hash_changes) ... ok
+test_invalid_scope_rejected (__main__.Contract.test_invalid_scope_rejected) ... ok
+test_missing_no_imputation (__main__.Contract.test_missing_no_imputation) ... ok
+test_reproducibility (__main__.Contract.test_reproducibility) ... ok
+test_scope_and_min_peers (__main__.Contract.test_scope_and_min_peers) ... ok
+test_zero_iqr_rejected (__main__.Contract.test_zero_iqr_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.531s
+
+OK
