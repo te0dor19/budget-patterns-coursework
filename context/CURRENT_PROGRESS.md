@@ -1,5 +1,5 @@
 # Текущий прогресс
-Срез: 21.12.2026. Версия контекста: 0.7.0, кластеризация NC/NCF реализована в PR (ожидает локальной приемки).
+Срез: 21.12.2026. Версия контекста: 0.7.1, сравнительное исследование выполнено (выбор модели и локальная приемка ожидаются).
 | Задача | Статус / следующее действие |
 |---|---|
 | Тема, гипотеза, ELT PostgreSQL | Сформулированы |
@@ -12,10 +12,10 @@
 | STAGE | Завершен: PostgreSQL 18, 2 пакета, 5100/340, DQ PASS, повтор SKIPPED, строки неизменны; искусственный rollback не тестирован |
 | ODS | Принят: 5100/340, 85/170, 19 PASS, 04 без ошибок; тест изменения SCD2 отложен |
 | DDS/DMT | DDS принят: 17 таблиц, 5100/4760/340, 22 PASS, idempotency COMMIT; DMT не реализован |
-| Кластеризация и сигналы | NC/NCF офлайн обучены, k=3/3, 85 регионов; ожидается локальная запись моделей. DMT и сигналы — далее, все 14 разделов |
+| Кластеризация и сигналы | 456 конфигураций NC/NCF сравнены; рекомендован K-means k3 + 5 ближайших peers. Требуется утверждение и адаптация loader; DMT далее, все 14 разделов |
 | BPMN | Зафиксирован AND split/join двух независимых потоков; диаграмма предстоит |
 | Пояснительная записка | Требуется |
-См. docs/treasury_ingestion.md и docs/evidence/treasury_quality_summary.json. Следующий шаг: локальная приемка NC/NCF по docs/CLUSTERING_RUNBOOK.md, затем DMT. Протокол: docs/evidence/dds_local_acceptance_2026-12-21.md. Приемка ODS: docs/evidence/ods_local_acceptance_2026-12-21.md. Протокол: docs/evidence/stage_local_acceptance_2026-12-21.md. 
+См. docs/treasury_ingestion.md и docs/evidence/treasury_quality_summary.json. Следующий шаг: утверждение результатов docs/CLUSTERING_COMPARISON.md и адаптация loader, затем локальная приемка и DMT. Протокол: docs/evidence/dds_local_acceptance_2026-12-21.md. Приемка ODS: docs/evidence/ods_local_acceptance_2026-12-21.md. Протокол: docs/evidence/stage_local_acceptance_2026-12-21.md. 
 
 ## Ревизия 20.12.2026 до полного парсинга (история)
 Срез: 2026-12-20. Версия контекста: 0.3.0.

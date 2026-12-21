@@ -1,0 +1,92 @@
+﻿id,feature,unit,targets,nearest5_mean_abs,whole_mean_abs,global5_mean_abs
+GLOBAL-NC,below_working_age_pct,percentage points,75,0.9600000000000015,2.814457831325302,0.9600000000000015
+GLOBAL-NC,above_working_age_pct,percentage points,75,1.4599999999999995,3.8867469879518075,1.4599999999999995
+GLOBAL-NC,urban_share_pct,percentage points,75,4.679999999999998,11.181927710843373,4.679999999999998
+GLOBAL-NC,density_land_2021_person_km2,absolute log difference,75,0.6331993828879982,1.5284171975440468,0.6331993828879982
+GLOBAL-NC,population_annual_mean_thousand,absolute log difference,75,0.44975889655263473,0.8377550459229395,0.44975889655263473
+GLOBAL-NC,fixed_basket_relative_rf_pct,percentage points,75,2.4,10.602409638554217,2.4
+GLOBAL-NC,grp_per_capita_rub,absolute log difference,75,0.31121599658483634,0.5631614142155055,0.31121599658483634
+NC-robust-blocks-Ward-059,below_working_age_pct,percentage points,74,0.8800000000000004,2.237068965517241,0.9500000000000005
+NC-robust-blocks-Ward-059,above_working_age_pct,percentage points,74,1.479999999999999,3.0275862068965522,1.4299999999999993
+NC-robust-blocks-Ward-059,urban_share_pct,percentage points,74,5.160000000000002,9.649999999999999,4.539999999999997
+NC-robust-blocks-Ward-059,density_land_2021_person_km2,absolute log difference,74,0.627784493743746,0.9628879376539335,0.6317099707831151
+NC-robust-blocks-Ward-059,population_annual_mean_thousand,absolute log difference,74,0.4652034028652148,0.7359430433362053,0.449148338912733
+NC-robust-blocks-Ward-059,fixed_basket_relative_rf_pct,percentage points,74,2.4,5.810344827586207,2.4
+NC-robust-blocks-Ward-059,grp_per_capita_rub,absolute log difference,74,0.31446122899227336,0.39597320682194054,0.31156160706152997
+NC-robust-blocks-K-means-066,below_working_age_pct,percentage points,73,1.0000000000000004,2.116129032258065,0.9399999999999995
+NC-robust-blocks-K-means-066,above_working_age_pct,percentage points,73,1.3999999999999992,2.6903225806451627,1.3999999999999992
+NC-robust-blocks-K-means-066,urban_share_pct,percentage points,73,4.1999999999999975,8.51774193548387,4.399999999999997
+NC-robust-blocks-K-means-066,density_land_2021_person_km2,absolute log difference,73,0.6486902185124961,1.1941077674544445,0.6331993828879982
+NC-robust-blocks-K-means-066,population_annual_mean_thousand,absolute log difference,73,0.4549948602184898,0.7232675728932882,0.4485377812728313
+NC-robust-blocks-K-means-066,fixed_basket_relative_rf_pct,percentage points,73,2.4,6.629032258064516,2.4
+NC-robust-blocks-K-means-066,grp_per_capita_rub,absolute log difference,73,0.2848431715305505,0.36297398156777144,0.3094512351671284
+NC-robust-blocks-K-medoids-076,below_working_age_pct,percentage points,74,0.8800000000000004,1.4374999999999996,0.9500000000000005
+NC-robust-blocks-K-medoids-076,above_working_age_pct,percentage points,74,1.479999999999999,2.0166666666666675,1.4299999999999993
+NC-robust-blocks-K-medoids-076,urban_share_pct,percentage points,74,4.890000000000002,9.147916666666667,4.539999999999997
+NC-robust-blocks-K-medoids-076,density_land_2021_person_km2,absolute log difference,74,0.6293984799922201,1.0125130478893702,0.6317099707831151
+NC-robust-blocks-K-medoids-076,population_annual_mean_thousand,absolute log difference,74,0.45623649863306426,0.7577850826311868,0.449148338912733
+NC-robust-blocks-K-medoids-076,fixed_basket_relative_rf_pct,percentage points,74,2.8,5.333333333333333,2.4
+NC-robust-blocks-K-medoids-076,grp_per_capita_rub,absolute log difference,74,0.31446122899227336,0.4121432723264632,0.31156160706152997
+NC-robust-blocks-DBSCAN-086,below_working_age_pct,percentage points,75,0.9600000000000015,2.453947368421052,0.9600000000000015
+NC-robust-blocks-DBSCAN-086,above_working_age_pct,percentage points,75,1.4599999999999995,3.372368421052631,1.4599999999999995
+NC-robust-blocks-DBSCAN-086,urban_share_pct,percentage points,75,4.679999999999998,10.40263157894737,4.679999999999998
+NC-robust-blocks-DBSCAN-086,density_land_2021_person_km2,absolute log difference,75,0.6331993828879982,1.341930815679013,0.6331993828879982
+NC-robust-blocks-DBSCAN-086,population_annual_mean_thousand,absolute log difference,75,0.44975889655263473,0.7633915040559668,0.44975889655263473
+NC-robust-blocks-DBSCAN-086,fixed_basket_relative_rf_pct,percentage points,75,2.4,8.407894736842104,2.4
+NC-robust-blocks-DBSCAN-086,grp_per_capita_rub,absolute log difference,75,0.3119072175382236,0.5036020385704518,0.31121599658483634
+NC-robust-blocks-HDBSCAN-100,below_working_age_pct,percentage points,60,0.8099999999999996,2.0981132075471693,0.8500000000000003
+NC-robust-blocks-HDBSCAN-100,above_working_age_pct,percentage points,60,1.14,2.50377358490566,1.14
+NC-robust-blocks-HDBSCAN-100,urban_share_pct,percentage points,60,4.100000000000004,8.069811320754717,4.05
+NC-robust-blocks-HDBSCAN-100,density_land_2021_person_km2,absolute log difference,60,0.5756634474882552,0.7688023437301568,0.5698898538896857
+NC-robust-blocks-HDBSCAN-100,population_annual_mean_thousand,absolute log difference,60,0.41030046813129195,0.6060933093840684,0.41030046813129195
+NC-robust-blocks-HDBSCAN-100,fixed_basket_relative_rf_pct,percentage points,60,2.2,4.754716981132075,2.2
+NC-robust-blocks-HDBSCAN-100,grp_per_capita_rub,absolute log difference,60,0.2971472033488395,0.333886081963631,0.2889016439147884
+NC-robust-blocks-K-means-069,below_working_age_pct,percentage points,74,0.9400000000000002,1.433333333333334,0.9500000000000005
+NC-robust-blocks-K-means-069,above_working_age_pct,percentage points,74,1.3600000000000003,2.016425120772946,1.4299999999999993
+NC-robust-blocks-K-means-069,urban_share_pct,percentage points,74,4.51,8.360869565217392,4.539999999999997
+NC-robust-blocks-K-means-069,density_land_2021_person_km2,absolute log difference,74,0.6436181678514254,1.0909661874128558,0.6317099707831151
+NC-robust-blocks-K-means-069,population_annual_mean_thousand,absolute log difference,74,0.46517944943995265,0.7641578104382465,0.449148338912733
+NC-robust-blocks-K-means-069,fixed_basket_relative_rf_pct,percentage points,74,2.7,5.538461538461538,2.4
+NC-robust-blocks-K-means-069,grp_per_capita_rub,absolute log difference,74,0.3103336158759824,0.3928537453169891,0.31156160706152997
+NC-robust-features-Ward-001,below_working_age_pct,percentage points,70,0.8800000000000004,2.0757142857142856,0.9000000000000008
+NC-robust-features-Ward-001,above_working_age_pct,percentage points,70,1.2,2.831428571428572,1.3600000000000003
+NC-robust-features-Ward-001,urban_share_pct,percentage points,70,4.190000000000003,9.828571428571431,4.2799999999999985
+NC-robust-features-Ward-001,density_land_2021_person_km2,absolute log difference,70,0.6308878920971033,1.2503761183922122,0.6293984799922201
+NC-robust-features-Ward-001,population_annual_mean_thousand,absolute log difference,70,0.3646919021529016,0.7210816455227145,0.4393345854230002
+NC-robust-features-Ward-001,fixed_basket_relative_rf_pct,percentage points,70,3.2,7.4714285714285715,2.4
+NC-robust-features-Ward-001,grp_per_capita_rub,absolute log difference,70,0.31091938125987895,0.42042560392423567,0.3056145365289288
+NCF-robust-features-Ward-229,below_working_age_pct,percentage points,71,0.9600000000000002,2.0774647887323954,0.920000000000001
+NCF-robust-features-Ward-229,above_working_age_pct,percentage points,71,1.3199999999999996,2.859154929577465,1.3200000000000016
+NCF-robust-features-Ward-229,urban_share_pct,percentage points,71,4.120000000000007,9.798591549295775,4.359999999999999
+NCF-robust-features-Ward-229,density_land_2021_person_km2,absolute log difference,71,0.5850514041312136,1.2602232203685608,0.6285764013062084
+NCF-robust-features-Ward-229,population_annual_mean_thousand,absolute log difference,71,0.40260194786418885,0.7380203470774255,0.4427481114707156
+NCF-robust-features-Ward-229,fixed_basket_relative_rf_pct,percentage points,71,3.4,7.563380281690141,2.4
+NCF-robust-features-Ward-229,grp_per_capita_rub,absolute log difference,71,0.20983709115536406,0.4181232433168644,0.3094512351671284
+NCF-robust-features-K-means-237,below_working_age_pct,percentage points,73,0.9799999999999998,2.144444444444445,0.9399999999999995
+NCF-robust-features-K-means-237,above_working_age_pct,percentage points,73,1.3399999999999999,2.7380952380952386,1.3999999999999992
+NCF-robust-features-K-means-237,urban_share_pct,percentage points,73,4.120000000000007,8.504761904761907,4.399999999999997
+NCF-robust-features-K-means-237,density_land_2021_person_km2,absolute log difference,73,0.6312310158119105,1.190395604656778,0.6331993828879982
+NCF-robust-features-K-means-237,population_annual_mean_thousand,absolute log difference,73,0.42466429253343313,0.7520245743777595,0.4485377812728313
+NCF-robust-features-K-means-237,fixed_basket_relative_rf_pct,percentage points,73,3.4,6.746031746031746,2.4
+NCF-robust-features-K-means-237,grp_per_capita_rub,absolute log difference,73,0.21271362218188977,0.3595249277287732,0.3094512351671284
+NCF-zscore-features-K-medoids-359,below_working_age_pct,percentage points,75,1.0400000000000014,2.026530612244898,0.9600000000000015
+NCF-zscore-features-K-medoids-359,above_working_age_pct,percentage points,75,1.479999999999999,2.479591836734695,1.4599999999999995
+NCF-zscore-features-K-medoids-359,urban_share_pct,percentage points,75,4.260000000000005,8.946938775510207,4.679999999999998
+NCF-zscore-features-K-medoids-359,density_land_2021_person_km2,absolute log difference,75,0.5841265326355927,1.037408525733158,0.6331993828879982
+NCF-zscore-features-K-medoids-359,population_annual_mean_thousand,absolute log difference,75,0.3596945866736803,0.8215776631108724,0.44975889655263473
+NCF-zscore-features-K-medoids-359,fixed_basket_relative_rf_pct,percentage points,75,3.8,6.8979591836734695,2.4
+NCF-zscore-features-K-medoids-359,grp_per_capita_rub,absolute log difference,75,0.23215145664431275,0.3662421646530416,0.31121599658483634
+NCF-zscore-blocks-DBSCAN-426,below_working_age_pct,percentage points,56,0.9100000000000005,2.1163636363636362,0.8500000000000003
+NCF-zscore-blocks-DBSCAN-426,above_working_age_pct,percentage points,56,1.12,2.5709090909090895,1.1100000000000005
+NCF-zscore-blocks-DBSCAN-426,urban_share_pct,percentage points,56,4.479999999999997,8.130909090909089,3.9799999999999995
+NCF-zscore-blocks-DBSCAN-426,density_land_2021_person_km2,absolute log difference,56,0.5475411767143086,0.8400986865211302,0.563571573064283
+NCF-zscore-blocks-DBSCAN-426,population_annual_mean_thousand,absolute log difference,56,0.38015003151479054,0.589670986895834,0.38276570180904096
+NCF-zscore-blocks-DBSCAN-426,fixed_basket_relative_rf_pct,percentage points,56,3.0,5.054545454545455,2.2
+NCF-zscore-blocks-DBSCAN-426,grp_per_capita_rub,absolute log difference,56,0.14996016681216134,0.32030076025841103,0.2703946856545718
+NCF-zscore-features-HDBSCAN-385,below_working_age_pct,percentage points,47,0.8400000000000002,2.0043478260869563,0.7800000000000005
+NCF-zscore-features-HDBSCAN-385,above_working_age_pct,percentage points,47,1.0799999999999996,2.306521739130435,1.0200000000000002
+NCF-zscore-features-HDBSCAN-385,urban_share_pct,percentage points,47,3.7599999999999993,7.6239130434782565,3.919999999999996
+NCF-zscore-features-HDBSCAN-385,density_land_2021_person_km2,absolute log difference,47,0.4679206000535719,0.6494029616840784,0.5181765350629786
+NCF-zscore-features-HDBSCAN-385,population_annual_mean_thousand,absolute log difference,47,0.28721171638857507,0.6226049402569968,0.363074152873989
+NCF-zscore-features-HDBSCAN-385,fixed_basket_relative_rf_pct,percentage points,47,3.4,4.282608695652174,2.0
+NCF-zscore-features-HDBSCAN-385,grp_per_capita_rub,absolute log difference,47,0.20054020312974713,0.29334445412582366,0.25853554231073267
