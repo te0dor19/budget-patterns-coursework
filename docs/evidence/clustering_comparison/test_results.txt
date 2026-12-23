@@ -1,0 +1,13 @@
+test_baseline (__main__.Tests.test_baseline) ... ok
+test_gate (__main__.Tests.test_gate) ... ok
+test_grid (__main__.Tests.test_grid) ... ok
+test_paired_global_lower_bound (__main__.Tests.test_paired_global_lower_bound) ... ok
+test_pam (__main__.Tests.test_pam) ... ok
+test_partitions (__main__.Tests.test_partitions) ... ok
+test_peer_integrity (__main__.Tests.test_peer_integrity) ... ok
+test_source_hash (__main__.Tests.test_source_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.083s
+
+OK
