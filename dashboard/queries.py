@@ -116,3 +116,20 @@ WHERE a.status='success' AND a.code_commit=anchor.code_commit
 GROUP BY 1,2,3,4,5 ORDER BY 1
 """
 ALLOWLIST += (TEMPORAL, PROFILES, SENSITIVITY)
+
+COMPARE = """
+SELECT a.region_id,a.year,a.section_code,a.metric_code,
+ a.decision AS nc_decision,b.decision AS ncf_decision,
+ a.relative_delta_pct AS nc_delta,b.relative_delta_pct AS ncf_delta
+FROM dmt.v_all_signals a JOIN dmt.v_all_signals b
+ ON (a.region_id,a.year,a.budget_type_id,a.section_code,a.metric_id,a.signal_type)
+ = (b.region_id,b.year,b.budget_type_id,b.section_code,b.metric_id,b.signal_type)
+WHERE a.analysis_run_id=%s AND b.analysis_run_id=%s AND a.metric_code=%s
+ AND a.signal_type=%s AND a.budget_type_id=1
+"""
+HEATMAP = """
+SELECT region_id,region_name,section_code,section_name,relative_delta_pct,decision
+FROM dmt.v_structural_signals
+WHERE analysis_run_id=%s AND year=%s AND metric_code=%s AND budget_type_id=1
+"""
+ALLOWLIST += (COMPARE, HEATMAP)
