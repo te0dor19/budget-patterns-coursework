@@ -1,0 +1,27 @@
+PASS NC: 76040 exact ordered reference rows; 23800 structural and 23800 temporal decisions match PR10; signals 7625/4512
+SQLite scoped query plan (not a PostgreSQL plan):
+(2, 0, 0, 'CO-ROUTINE (subquery-1)')
+(5, 2, 0, 'CO-ROUTINE (subquery-3)')
+(19, 5, 216, 'SCAN o')
+(25, 5, 47, 'SEARCH g USING INDEX tmp_scope (region=? AND year=?)')
+(46, 5, 63, 'SEARCH p USING INDEX sqlite_autoindex_pairs_1 (target=?)')
+(55, 5, 47, 'SEARCH b USING INDEX tmp_grain (region=? AND year=? AND section=? AND metric=?)')
+(86, 5, 47, 'SEARCH h USING INDEX tmp_scope (region=? AND year=?)')
+(125, 5, 0, 'USE TEMP B-TREE FOR ORDER BY')
+(146, 2, 227, 'SCAN (subquery-3)')
+(201, 0, 227, 'SCAN (subquery-1)')
+(217, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+PASS NCF: 75650 exact ordered reference rows; 23800 structural and 23800 temporal decisions match PR10; signals 7536/4512
+SQLite scoped query plan (not a PostgreSQL plan):
+(2, 0, 0, 'CO-ROUTINE (subquery-1)')
+(5, 2, 0, 'CO-ROUTINE (subquery-3)')
+(19, 5, 216, 'SCAN o')
+(25, 5, 47, 'SEARCH g USING INDEX tmp_scope (region=? AND year=?)')
+(46, 5, 63, 'SEARCH p USING INDEX sqlite_autoindex_pairs_1 (target=?)')
+(55, 5, 47, 'SEARCH b USING INDEX tmp_grain (region=? AND year=? AND section=? AND metric=?)')
+(86, 5, 47, 'SEARCH h USING INDEX tmp_scope (region=? AND year=?)')
+(125, 5, 0, 'USE TEMP B-TREE FOR ORDER BY')
+(146, 2, 227, 'SCAN (subquery-3)')
+(201, 0, 227, 'SCAN (subquery-1)')
+(217, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+PASS cross-run isolation, scope guard, ranks, NULLs and decisions; PostgreSQL execution NOT tested.

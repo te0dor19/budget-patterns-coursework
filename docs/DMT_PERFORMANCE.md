@@ -1,0 +1,34 @@
+# DMT: аудит производительности и hotfix — 23.12.2026
+
+## Наблюдение, не бенчмарк
+На PostgreSQL 18 пользователя первичный NC/NCF >20 минут, pg_stat_activity active / wait_event NULL, прерван пользователем по инструкции. Это доказывает длительное активное выполнение, но не конкретный план/узел. Локальная приемка кластеризации подтверждена: run_id=1, model_id 1..6, шесть PASS, repeat SKIPPED, 5 таблиц / 6 views DMT созданы. Успешное завершение первичного DMT подтверждено после hotfix (см. протокол ниже). Отдельный искусственный rollback-тест не проводился; отмена длительного запроса проверяется отдельно. Не изменяются STAGE, ODS, DDS и модели. PR9 остается открытым; PR10 зависим.
+
+## Аудит
+| Узкое место | Исправление |
+|---|---|
+| 04 начинал с SELECT, затем REPEATABLE READ: ошибка pgAdmin 25001 | Первый statement BEGIN; ID 1/2 уже подтверждены, guard по коду модели. |
+| DQ вызывается дважды на каждый run, включая повторное построение сложных views | Материализованный результат 26 проверок один раз, проверка точного count и PASS; calc_seconds/dq_seconds отдельно. |
+| DQ дважды раскрывает v_expense_metrics (много DDS joins) и повторно v_all_signals | o из выбранного run один раз, s из o + signal_result, refs через PK raw metric_observation, scope из того же o. Перекрестная ссылка на другой run или невидимого peer теперь явно FAIL reference_grain, а не пропадает из inner join. 26 имен DQ и 6 аналитических views сохранены. |
+| Оценка кардинальности малых временных таблиц до ANALYZE; присоединение фактов/метрик из всей истории | Материализованы budget/scope/population одного DDS run и tmp_dmt_obs, tmp_dmt_scope одного DMT run; явные уникальные индексы на зерне, pair key, observation ID. ANALYZE всех временных таблиц сразу после наполнения. |
+| Потенциальный nested-loop над материализованными DQ CTE | dmt.quality STABLE, function-local enable_nestloop=off (планировщик предпочитает hash/merge там, где возможно; настройка сбрасывается при выходе). Не меняет server/system settings. |
+| Нет видимости между этапами | RAISE NOTICE с clock_timestamp для metrics, temps, pairs, refs, structural/temporal, finalization, DQ, total и SKIPPED. |
+| Повтор идемпотентности после изменения кода мог ошибочно пытаться пересоздать исторический run | 06 воспроизводит только текущий code hash с default tag; fingerprints всех 5 таблиц сохраняются, исторические строки не удаляются. |
+Постоянные индексы DMT уже покрывают PK наблюдений/сигналов/ссылок, unique grain, reverse reference и decision. Новых постоянных индексов не требуется; без плана исполнения создавать индексы DDS необоснованно. 08 показывает индексы, статистику, блокировки и планы lookup; EXPLAIN только оценочный, EXPLAIN ANALYZE DQ после успешного расчета измеряет реальное время. Настройка функции DQ предотвращает inlining, поэтому EXPLAIN самой функции покажет Function Scan; для внутренних узлов можно отдельно включить auto_explain.log_nested_statements у администратора (не требуется для приемки).
+
+## Семантика
+Оставлены: шесть моделей, общий NC q90=2.020303921111849; native distance + ID tie-break; row_number и k; полные/частичные ссылки; scope guard; median и MAD выражения (percentile_cont); деньги, NULL/diagnostic и пороги; предыдущий календарный год; 23800 наблюдений и 47600 решений/run. Сигнатуры apply_analysis/quality и все views неизменны. function body SHA меняется; новый запуск получает новую версию кода. При наличии старого успешного запуска не удалять его; сравнить только current code hash. PR10 использует совместимый набор полей и явно выбранные NC/NCF analysis_run_id, поэтому после обновления выбираются новые ID.
+
+## Доступные тесты
+Python/SQLite: tests/test_performance_equivalence.py --root <workspace> читает ранее подготовленные CSV и JSON, исполняет исходный и изолированный join/rank на одной панели с дополнительным историческим run; сравнивает все ранжированные ссылки и состояния с PR10. 76040 NC + 75650 NCF ссылок, 95200 решений; NC 7625/4512, NCF 7536/4512. Сравнение SQL export comparator проверено на fixture из PR10 (не данные PostgreSQL). Статическая проверка: 26 DQ имен, неизменность 6 views, формул, параметров и ранжирования. SQLite план демонстрирует индексированные scoped lookup, не PostgreSQL план и не доказательство ускорения. PostgreSQL server/psql в среде разработки отсутствуют; фактическое время, SQL синтаксис/семантика в PostgreSQL и 52 PASS требуют локальной повторной приемки. Офлайн данные не перепарсены. 
+
+## Повторная приемка (pgAdmin)
+1. В прежней вкладке Stop, дождаться отмены, отдельным запросом ROLLBACK; проверить количество строк analysis_run, metric_observation, signal_result, signal_reference_member. Если первый run был неуспешен, 0,0,0,0; если нет, прислать результат (не DELETE/TRUNCATE).
+2. В новой вкладке для budget_patterns убедиться, что старый backend не active. Не выполнять повторно 01_install.sql. F5 по отдельности: 02_pipeline.sql, 03_views_dq.sql (функции CREATE OR REPLACE, views прежние). При ошибке — ROLLBACK и прислать Messages.
+3. Открыть новый 04_run_primary.sql. Первая команда BEGIN, IDs 1 и 2 уже подставлены. F5 целиком. Временной лимит 10 минут на DO, чтобы не повторять бесконтрольное ожидание. Оба run в одной транзакции; при timeout/error ROLLBACK отдельно. Сохранить все Messages: этапы с elapsed, calc_seconds и dq_seconds. Ожидается 26 PASS для каждой модели, COMMIT. analysis_run_id могут отличаться после rollback (identity sequence не транзакционная).
+4. Отдельно 07_inspect.sql (при необходимости ограничить выборки новыми IDs), затем 06_test_idempotency.sql до sensitivity (5 NOTICE PASS). Выбрать только runs current implementation. SQL 08 — диагностика (не обязательна при быстром исполнении).
+5. 09_export_primary.sql: два SELECT по отдельности, сохранить pgAdmin CSV как primary_signals.csv и primary_references.csv. В архиве есть эталоны PR10. Python из корня: py -3 tests/compare_primary_exports.py primary_signals.csv primary_references.csv. Проверяет 95200 состояний, относительные отклонения, структурные baseline/count; 151690 ссылок, ranks, расстояния. Числа сравниваются с rel_tol=1e-10/abs_tol=1e-9 (numeric/float). Если разница, прислать точный ключ ошибки; не игнорировать. 
+6. Только после успешных primary, repeat и сравнения — 05_sensitivity.sql (IDs 1..6, guard), 20 сценариев включая 2 существующих. 30 min timeout на DO, лог по сценарию; если timeout — не запускать снова до анализа. В PR10 read-only script 01_validate_readonly.sql подставить новые два primary analysis_run_id. Никакого merge до приемки и согласия пользователя.
+
+
+## Итоговая локальная приемка — 23.12.2026
+PASS: 52 primary DQ, 5 повторных отпечатков, 20 сценариев, 520 DQ; 95200 решений и 151690 структурных аналогов сверены по архивным эталонам. [Протокол](evidence/dmt_local_acceptance_2026-12-23.md). Comparator принимает pgAdmin NULL как missing; SQL расчета неизменен. Merge только после согласия.
