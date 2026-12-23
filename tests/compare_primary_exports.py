@@ -13,7 +13,8 @@ def unique(rows,fn):
     if len(d)!=len(rows):raise AssertionError('Duplicate keys')
     return d
 def close(a,b):
-    if a in ('',None) or b in ('',None):return a in ('',None) and b in ('',None)
+    nulls=('',None,'NULL')  # pgAdmin CSV may export SQL NULL as literal NULL
+    if a in nulls or b in nulls:return a in nulls and b in nulls
     return math.isclose(float(a),float(b),rel_tol=1e-10,abs_tol=1e-9)
 def main():
     if len(sys.argv)!=3:raise SystemExit(__doc__)

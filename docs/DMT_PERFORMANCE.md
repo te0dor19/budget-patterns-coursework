@@ -1,7 +1,7 @@
 # DMT: аудит производительности и hotfix — 23.12.2026
 
 ## Наблюдение, не бенчмарк
-На PostgreSQL 18 пользователя первичный NC/NCF >20 минут, pg_stat_activity active / wait_event NULL, прерван пользователем по инструкции. Это доказывает длительное активное выполнение, но не конкретный план/узел. Локальная приемка кластеризации подтверждена: run_id=1, model_id 1..6, шесть PASS, repeat SKIPPED, 5 таблиц / 6 views DMT созданы. Успешное завершение первичного DMT не подтверждено. Отдельный искусственный rollback-тест не проводился; отмена длительного запроса проверяется отдельно. Не изменяются STAGE, ODS, DDS и модели. PR9 остается открытым; PR10 зависим.
+На PostgreSQL 18 пользователя первичный NC/NCF >20 минут, pg_stat_activity active / wait_event NULL, прерван пользователем по инструкции. Это доказывает длительное активное выполнение, но не конкретный план/узел. Локальная приемка кластеризации подтверждена: run_id=1, model_id 1..6, шесть PASS, repeat SKIPPED, 5 таблиц / 6 views DMT созданы. Успешное завершение первичного DMT подтверждено после hotfix (см. протокол ниже). Отдельный искусственный rollback-тест не проводился; отмена длительного запроса проверяется отдельно. Не изменяются STAGE, ODS, DDS и модели. PR9 остается открытым; PR10 зависим.
 
 ## Аудит
 | Узкое место | Исправление |
@@ -28,3 +28,7 @@ Python/SQLite: tests/test_performance_equivalence.py --root <workspace> чита
 4. Отдельно 07_inspect.sql (при необходимости ограничить выборки новыми IDs), затем 06_test_idempotency.sql до sensitivity (5 NOTICE PASS). Выбрать только runs current implementation. SQL 08 — диагностика (не обязательна при быстром исполнении).
 5. 09_export_primary.sql: два SELECT по отдельности, сохранить pgAdmin CSV как primary_signals.csv и primary_references.csv. В архиве есть эталоны PR10. Python из корня: py -3 tests/compare_primary_exports.py primary_signals.csv primary_references.csv. Проверяет 95200 состояний, относительные отклонения, структурные baseline/count; 151690 ссылок, ranks, расстояния. Числа сравниваются с rel_tol=1e-10/abs_tol=1e-9 (numeric/float). Если разница, прислать точный ключ ошибки; не игнорировать. 
 6. Только после успешных primary, repeat и сравнения — 05_sensitivity.sql (IDs 1..6, guard), 20 сценариев включая 2 существующих. 30 min timeout на DO, лог по сценарию; если timeout — не запускать снова до анализа. В PR10 read-only script 01_validate_readonly.sql подставить новые два primary analysis_run_id. Никакого merge до приемки и согласия пользователя.
+
+
+## Итоговая локальная приемка — 23.12.2026
+PASS: 52 primary DQ, 5 повторных отпечатков, 20 сценариев, 520 DQ; 95200 решений и 151690 структурных аналогов сверены по архивным эталонам. [Протокол](evidence/dmt_local_acceptance_2026-12-23.md). Comparator принимает pgAdmin NULL как missing; SQL расчета неизменен. Merge только после согласия.
