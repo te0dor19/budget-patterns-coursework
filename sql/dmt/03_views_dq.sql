@@ -25,14 +25,25 @@ CREATE OR REPLACE VIEW dmt.v_all_signals AS SELECT o.*,s.signal_type,s.baseline_
 CREATE OR REPLACE VIEW dmt.v_structural_signals AS SELECT * FROM dmt.v_all_signals WHERE signal_type='structural';
 CREATE OR REPLACE VIEW dmt.v_temporal_signals AS SELECT s.*,r.reference_observation_id AS previous_observation_id FROM dmt.v_all_signals s LEFT JOIN dmt.signal_reference_member r USING(observation_id,signal_type) WHERE s.signal_type='temporal';
 CREATE OR REPLACE VIEW dmt.v_cluster_benchmark AS SELECT * FROM dmt.v_structural_signals;
-CREATE OR REPLACE FUNCTION dmt.quality(p_id bigint) RETURNS TABLE(check_name text, result text) LANGUAGE sql STABLE AS $$
-WITH a AS (SELECT * FROM dmt.analysis_run WHERE analysis_run_id=p_id AND status='success'),
- o AS (SELECT * FROM dmt.v_expense_metrics WHERE analysis_run_id=p_id),
- s AS (SELECT * FROM dmt.v_all_signals WHERE analysis_run_id=p_id),
- refs AS (SELECT r.*,o.region_id,o.year,o.metric_id,o.section_code,o.budget_type_id,o.allow_structural,o.allow_cross_source,o.allow_temporal,o.model_id,
- b.region_id peer,b.year peer_year,b.metric_id peer_metric,b.section_code peer_section,b.budget_type_id peer_budget,b.analysis_run_id peer_run,b.metric_value peer_value,b.metric_status peer_status,b.allow_structural peer_structural,b.allow_cross_source peer_cross
- FROM dmt.signal_reference_member r JOIN o USING(observation_id) JOIN dmt.v_expense_metrics b ON b.observation_id=r.reference_observation_id),
- counts AS (SELECT observation_id,signal_type,count(*) n,percentile_cont(.5) WITHIN GROUP(ORDER BY peer_value)::numeric med FROM refs GROUP BY 1,2),
+CREATE OR REPLACE FUNCTION dmt.quality(p_id bigint) RETURNS TABLE(check_name text, result text) LANGUAGE sql STABLE
+SET enable_nestloop = off
+AS $$
+-- Function-local planner guard: discourage large nested scans over materialized run CTEs.
+-- Materialize only the selected run's expensive lineage/metric view once.
+-- The reference lookup uses the PK of metric_observation, not a second unbounded view.
+WITH a AS MATERIALIZED (SELECT * FROM dmt.analysis_run WHERE analysis_run_id=p_id AND status='success'),
+ o AS MATERIALIZED (SELECT observation_id,analysis_run_id,region_id,year,budget_type_id,section_code,metric_id,metric_code,metric_value,metric_status,
+ model_id,run_id,allow_structural,allow_cross_source,allow_temporal,expense_ods_version_id FROM dmt.v_expense_metrics WHERE analysis_run_id=p_id),
+ s AS MATERIALIZED (SELECT o.*,s.signal_type,s.baseline_value,s.baseline_count,s.absolute_delta,s.relative_delta_pct,s.money_impact_rub,s.decision
+ FROM o JOIN dmt.signal_result s USING(observation_id)),
+ refs AS MATERIALIZED (SELECT r.*,o.region_id,o.year,o.metric_id,o.section_code,o.budget_type_id,o.allow_structural,o.allow_cross_source,o.allow_temporal,o.model_id,
+ b.region_id peer,b.year peer_year,b.metric_id peer_metric,b.section_code peer_section,b.budget_type_id peer_budget,b.analysis_run_id peer_run,b.metric_value peer_value,b.metric_status peer_status,
+ peer.allow_structural peer_structural,peer.allow_cross_source peer_cross,peer.observation_id peer_visible
+ FROM o JOIN dmt.signal_reference_member r USING(observation_id)
+ JOIN dmt.metric_observation b ON b.observation_id=r.reference_observation_id
+ LEFT JOIN o peer ON peer.observation_id=b.observation_id),
+ counts AS MATERIALIZED (SELECT observation_id,signal_type,count(*) n,percentile_cont(.5) WITHIN GROUP(ORDER BY peer_value)::numeric med FROM refs GROUP BY 1,2),
+ lineage AS MATERIALIZED (SELECT DISTINCT l.run_id,l.ods_version_id FROM dds.budget_lineage l JOIN (SELECT DISTINCT run_id FROM o) r USING(run_id)),
  checks(name,ok) AS (
  SELECT 'success_run',count(*)=1 FROM a
  UNION ALL SELECT 'metrics_23800',count(*)=23800 FROM o
@@ -47,7 +58,7 @@ WITH a AS (SELECT * FROM dmt.analysis_run WHERE analysis_run_id=p_id AND status=
  UNION ALL SELECT 'sirius_no_structural',NOT EXISTS(SELECT 1 FROM s WHERE region_id='R033' AND signal_type='structural' AND decision<>'not_evaluable')
  UNION ALL SELECT 'sirius_no_temporal',NOT EXISTS(SELECT 1 FROM s WHERE region_id='R033' AND signal_type='temporal' AND decision<>'not_evaluable')
  UNION ALL SELECT 'no_prior_2021',NOT EXISTS(SELECT 1 FROM s WHERE year=2021 AND signal_type='temporal' AND decision<>'not_evaluable')
- UNION ALL SELECT 'reference_grain',NOT EXISTS(SELECT 1 FROM refs WHERE peer_run<>p_id OR (metric_id,section_code,budget_type_id)<>(peer_metric,peer_section,peer_budget) OR peer_status<>'computed')
+ UNION ALL SELECT 'reference_grain',NOT EXISTS(SELECT 1 FROM refs WHERE peer_run<>p_id OR peer_visible IS NULL OR (metric_id,section_code,budget_type_id)<>(peer_metric,peer_section,peer_budget) OR peer_status<>'computed')
  UNION ALL SELECT 'structural_scope_and_cluster',NOT EXISTS(SELECT 1 FROM refs r JOIN dds.region_cluster x ON (x.model_id,x.region_id)=(r.model_id,r.region_id) JOIN dds.region_cluster y ON (y.model_id,y.region_id)=(r.model_id,r.peer) WHERE r.signal_type='structural' AND (r.year<>r.peer_year OR r.region_id=r.peer OR NOT r.allow_structural OR NOT r.allow_cross_source OR NOT r.peer_structural OR NOT r.peer_cross OR x.cluster_no IS DISTINCT FROM y.cluster_no OR x.cluster_no IS NULL))
  UNION ALL SELECT 'radius_cap',NOT EXISTS(SELECT 1 FROM refs CROSS JOIN a WHERE signal_type='structural' AND reference_distance>(a.params->>'radius')::numeric)
  UNION ALL SELECT 'temporal_previous',NOT EXISTS(SELECT 1 FROM refs WHERE signal_type='temporal' AND (region_id<>peer OR peer_year<>year-1 OR NOT allow_temporal))
@@ -57,7 +68,7 @@ WITH a AS (SELECT * FROM dmt.analysis_run WHERE analysis_run_id=p_id AND status=
  UNION ALL SELECT 'delta_formula',NOT EXISTS(SELECT 1 FROM s WHERE absolute_delta IS DISTINCT FROM metric_value-baseline_value)
  UNION ALL SELECT 'relative_formula',NOT EXISTS(SELECT 1 FROM s WHERE relative_delta_pct IS DISTINCT FROM CASE WHEN baseline_value>0 THEN 100*(metric_value/baseline_value-1) END)
  UNION ALL SELECT 'threshold_rule',NOT EXISTS(SELECT 1 FROM s CROSS JOIN a WHERE decision IN ('signal','no_signal') AND (relative_delta_pct IS NULL OR (decision='signal')<>(abs(relative_delta_pct)>=(a.params->>'threshold_pct')::numeric)))
- UNION ALL SELECT 'lineage_expense',NOT EXISTS(SELECT 1 FROM o LEFT JOIN dds.budget_lineage l ON (l.run_id,l.ods_version_id)=(o.run_id,o.expense_ods_version_id) WHERE l.ods_version_id IS NULL)
+ UNION ALL SELECT 'lineage_expense',NOT EXISTS(SELECT 1 FROM o LEFT JOIN lineage l ON (l.run_id,l.ods_version_id)=(o.run_id,o.expense_ods_version_id) WHERE l.ods_version_id IS NULL)
  UNION ALL SELECT 'money_only_nominal',NOT EXISTS(SELECT 1 FROM s WHERE metric_id<>1 AND money_impact_rub IS NOT NULL)
  UNION ALL SELECT 'percapita_scope',NOT EXISTS(SELECT 1 FROM o WHERE metric_id=3 AND NOT allow_cross_source AND metric_value IS NOT NULL)
  )
