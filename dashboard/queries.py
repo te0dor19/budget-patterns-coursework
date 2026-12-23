@@ -87,3 +87,32 @@ GROUP BY a.analysis_run_id
 """
 ALLOWLIST = (RUNS, REGIONS, TOTALS, SECTIONS, SIGNALS, PEERS, BUDGET_LINEAGE,
              POPULATION_LINEAGE, SCOPE, COUNTS)
+
+TEMPORAL = """
+SELECT year, metric_value, baseline_value, relative_delta_pct, decision, metric_status, signal_reason
+FROM dmt.v_temporal_signals
+WHERE analysis_run_id=%s AND region_id=%s AND section_code=%s AND metric_code=%s AND budget_type_id=1
+ORDER BY year
+"""
+PROFILES = """
+SELECT cluster_no, cluster_name, feature_no, indicator_id, observed_count, eligible_count, mean_standardized
+FROM dmt.v_cluster_profile WHERE model_id=%s ORDER BY cluster_no, feature_no
+"""
+SENSITIVITY = """
+SELECT a.analysis_run_id,c.model_code,a.params->>'k' AS k,
+ a.params->>'radius_quantile' AS q,a.params->>'threshold_pct' AS threshold,
+ count(*) FILTER (WHERE s.decision='signal' AND s.relative_delta_pct>0) AS above,
+ count(*) FILTER (WHERE s.decision='signal' AND s.relative_delta_pct<0) AS below,
+ count(*) FILTER (WHERE s.decision IN ('signal','no_signal')) AS evaluable
+FROM dmt.analysis_run a JOIN dds.clustering_model c USING(model_id)
+JOIN dmt.analysis_run anchor ON anchor.analysis_run_id=%s
+JOIN dmt.metric_observation o ON o.analysis_run_id=a.analysis_run_id
+JOIN dmt.dim_metric m USING(metric_id)
+JOIN dmt.signal_result s USING(observation_id)
+WHERE a.status='success' AND a.code_commit=anchor.code_commit
+ AND a.method_version=anchor.method_version
+ AND a.params->>'reference_model_id'=anchor.params->>'reference_model_id'
+ AND m.metric_code=%s AND s.signal_type=%s
+GROUP BY 1,2,3,4,5 ORDER BY 1
+"""
+ALLOWLIST += (TEMPORAL, PROFILES, SENSITIVITY)
