@@ -15,6 +15,46 @@ COLORS = {"Выше эталона": "#B45309", "Ниже эталона": "#256
           "Нет сигнала": "#64748B", "Не оценивается": "#B8BEC7", "Диагностика": "#8064A2"}
 
 
+def compact(value, unit):
+    if value is None:
+        return "Нет данных"
+    if unit == "₽":
+        for divisor, suffix in ((10**9, "млрд ₽"), (10**6, "млн ₽"), (10**3, "тыс. ₽")):
+            if abs(value) >= divisor:
+                return fmt(value / divisor) + " " + suffix
+    return fmt(value) + " " + unit
+
+
+def status_label(value):
+    return {"computed": "Рассчитано", "reported": "Опубликовано",
+            "blank": "Нет данных", "not_evaluable": "Не оценивается"}.get(value, value)
+
+
+def display_frame(rows):
+    frame = pd.DataFrame(rows)
+    labels = {"year": "Год", "region_id": "Код региона", "region_name": "Регион",
+              "section_code": "Код раздела", "section_name": "Раздел",
+              "executed_rub": "Фактические расходы, ₽", "approved_rub": "План, ₽",
+              "execution_status": "Статус расходов", "plan_status": "Статус плана",
+              "metric_status": "Статус показателя", "value_status": "Статус значения",
+              "peer_rank": "Ранг аналога", "peer_distance": "Расстояние в модели",
+              "reference_distance": "Расстояние в NC", "metric_value": "Значение показателя",
+              "metric_code": "Показатель", "run_id": "Запуск DDS",
+              "analysis_run_id": "Запуск DMT", "reference_observation_id": "Наблюдение аналога",
+              "ods_version_id": "Версия ODS", "observed_batch_id": "Пакет наблюдения",
+              "observed_csv_row_number": "Строка наблюдения CSV",
+              "origin_batch_id": "Исходный пакет", "origin_csv_row_number": "Исходная строка CSV",
+              "file_sha256": "SHA-256 файла"}
+    for column in frame.columns:
+        if column.endswith("_status"):
+            frame[column] = frame[column].map(status_label)
+        if column == "metric_code":
+            frame[column] = frame[column].map(lambda v: METRICS.get(v, (v, ""))[0])
+        if column == "year" or column.endswith("_id") or column.endswith("_row_number"):
+            frame[column] = frame[column].map(lambda v: str(v) if pd.notna(v) else "Нет данных")
+    return frame.rename(columns=labels)
+
+
 def go_to(page):
     st.session_state["page"] = page
 
@@ -26,7 +66,7 @@ def chart(fig):
 
 def table(rows):
     if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(display_frame(rows), hide_index=True, use_container_width=True)
     else:
         st.info("Нет записей для выбранного среза.")
 
@@ -43,9 +83,9 @@ def overview(db, run, year, region, sections):
     if len(selected) != 1:
         raise ContractError("Неоднозначный TOTAL выбранного региона.")
     a, b, c = st.columns(3)
-    a.metric("Сумма опубликованных TOTAL, млрд ₽", fmt(None if value is None else value / 10**9))
-    b.metric("Покрытие TOTAL", f"{n} / {count}")
-    c.metric("TOTAL региона, млрд ₽", fmt(None if selected[0]["executed_rub"] is None else selected[0]["executed_rub"] / 10**9))
+    a.metric("Сумма опубликованных расходов, млрд ₽", fmt(None if value is None else value / 10**9))
+    b.metric("Охват регионов", f"{n} / {count}")
+    c.metric("Расходы региона, млрд ₽", fmt(None if selected[0]["executed_rub"] is None else selected[0]["executed_rub"] / 10**9))
     trends = []
     for y in sorted({r["year"] for r in totals}):
         s, observed, all_rows = summarize_totals([r for r in totals if r["year"] == y])
@@ -53,7 +93,7 @@ def overview(db, run, year, region, sections):
                        "Покрытие": f"{observed}/{all_rows}"})
     left, right = st.columns(2)
     with left:
-        st.subheader("Годовая динамика TOTAL")
+        st.subheader("Годовая динамика расходов")
         chart(px.line(trends, x="Год", y="млрд ₽", markers=True, hover_data=["Покрытие"]))
     with right:
         st.subheader("Регионы за выбранный год")
@@ -70,7 +110,7 @@ def overview(db, run, year, region, sections):
             table(annual)
     st.subheader("14 функциональных разделов выбранного региона")
     section_data = [{"Раздел": r["section_name"], "млрд ₽": None if r["executed_rub"] is None else float(r["executed_rub"] / 10**9),
-                     "Статус": r["execution_status"]} for r in sections]
+                     "Статус": status_label(r["execution_status"])} for r in sections]
     chart(px.bar(section_data[::-1], x="млрд ₽", y="Раздел", orientation="h", hover_data=["Статус"]))
     with st.expander("Исходные суммы и статусы"):
         table(sections)
@@ -96,11 +136,12 @@ def detail(db, target, run, show_peers=True):
     st.subheader(target["section_name"])
     st.caption(f"{target['region_name']} · {target['year']} · {label} · {run['model_code']} · analysis_run_id={target['analysis_run_id']} · observation_id={target['observation_id']}")
     a, b, c, d = st.columns(4)
-    a.metric("Факт, " + unit, fmt(target["metric_value"]))
-    b.metric("Эталон, " + unit, fmt(target["baseline_value"]))
+    a.metric("Факт", compact(target["metric_value"], unit))
+    b.metric("Эталон", compact(target["baseline_value"], unit))
     c.metric("Отклонение, % от эталона", fmt(target["relative_delta_pct"]))
     d.metric("Аналоги", f"{target['baseline_count']} / 5")
-    st.markdown(f"**{direction(target)}** · metric_status: `{target['metric_status']}` · decision: `{target['decision']}`")
+    st.caption("Точные значения: факт — " + fmt(target["metric_value"]) + " " + unit + "; эталон — " + fmt(target["baseline_value"]) + " " + unit)
+    st.markdown(f"**{direction(target)}** · {status_label(target['metric_status'])}")
     if target["reason"] or target["signal_reason"]:
         st.info(" / ".join(str(v) for v in (target["reason"], target["signal_reason"]) if v))
     if target["metric_value"] is not None and target["baseline_value"] is not None:
@@ -117,14 +158,14 @@ def detail(db, target, run, show_peers=True):
     if not show_peers:
         st.button("Открыть фактические аналоги", on_click=go_to, args=(PAGES[1],), type="primary")
         return
-    st.subheader("Фактические аналоги DMT")
+    st.subheader("Сопоставимые регионы")
     peers = db.read(q.PEERS, target["observation_id"], target["analysis_run_id"])
     validate_peers(target, peers)
     st.caption("Ранг и расстояния сохранены при расчёте DMT; peer_distance — в модели, reference_distance — в общем пространстве NC.")
     if target["decision"] not in ("signal", "no_signal"):
         st.warning("Список может быть неполным и диагностическим; это не полноценный эталон.")
     table(peers)
-    st.subheader("Lineage — до версии ODS и исходной строки CSV")
+    st.subheader("Происхождение данных — до версии ODS и исходной строки CSV")
     options = {target["observation_id"]: target}
     options.update({p["reference_observation_id"]: p for p in peers})
     chosen = st.selectbox("Наблюдение для трассировки", list(options),
@@ -168,7 +209,7 @@ def run_app(db):
     if st.session_state.page == PAGES[2]:
         st.subheader("Отклонения по разделам")
         display = [{"Раздел": s["section_name"], "Отклонение, %": None if s["relative_delta_pct"] is None else float(s["relative_delta_pct"]),
-                    "Решение": direction(s), "Статус": s["metric_status"]} for s in signals]
+                    "Решение": direction(s), "Статус": status_label(s["metric_status"])} for s in signals]
         chart(px.bar(display[::-1], x="Отклонение, %", y="Раздел", color="Решение",
                      orientation="h", color_discrete_map=COLORS, hover_data=["Статус"]).add_vline(x=0))
         table(display)
