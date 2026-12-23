@@ -27,7 +27,7 @@ def compact(value, unit):
 
 def status_label(value):
     return {"computed": "Рассчитано", "reported": "Опубликовано",
-            "blank": "Нет данных", "not_evaluable": "Не оценивается"}.get(value, value)
+            "blank": "Нет данных", "not_evaluable": "Не оценивается", "signal": "Выявлен сигнал", "no_signal": "Нет сигнала", "diagnostic": "Диагностика", "method_unapproved": "Метод не утверждён", "scope_blocked": "Несопоставимый охват", "missing_input": "Нет исходных данных", "zero_denominator": "Нулевой знаменатель"}.get(value, value)
 
 
 def display_frame(rows):
@@ -44,9 +44,9 @@ def display_frame(rows):
               "ods_version_id": "Версия ODS", "observed_batch_id": "Пакет наблюдения",
               "observed_csv_row_number": "Строка наблюдения CSV",
               "origin_batch_id": "Исходный пакет", "origin_csv_row_number": "Исходная строка CSV",
-              "file_sha256": "SHA-256 файла"}
+              "file_sha256": "SHA-256 файла", "baseline_value": "Эталон", "relative_delta_pct": "Отклонение, %", "decision": "Решение", "signal_reason": "Причина решения", "cluster_no": "Номер кластера", "cluster_name": "Кластер", "feature_no": "Номер признака", "indicator_id": "Код показателя", "observed_count": "Число наблюдений", "eligible_count": "Пригодные наблюдения", "mean_standardized": "Среднее стандартизованное значение", "model_code": "Модель", "k": "Число аналогов", "q": "Квантиль", "threshold": "Порог, %", "above": "Выше эталона", "below": "Ниже эталона", "evaluable": "Оцениваемые наблюдения"}
     for column in frame.columns:
-        if column.endswith("_status"):
+        if column.endswith("_status") or column == "decision":
             frame[column] = frame[column].map(status_label)
         if column == "metric_code":
             frame[column] = frame[column].map(lambda v: METRICS.get(v, (v, ""))[0])
@@ -127,7 +127,7 @@ def lineage(db, row):
         rows = (db.read(q.POPULATION_LINEAGE, *key, version) if section is None
                 else db.read(q.BUDGET_LINEAGE, *key, section, version))
         if len(rows) != 1:
-            raise ContractError("Неоднозначный или отсутствующий lineage для ODS version " + str(version))
+            raise ContractError("Неоднозначное или отсутствующее происхождение для версии ODS " + str(version))
         table(rows)
 
 
@@ -149,7 +149,7 @@ def detail(db, target, run, show_peers=True):
                                y=[float(target["metric_value"]), float(target["baseline_value"])],
                                marker_color=["#245A81", "#94A3B8"])).update_yaxes(title=unit))
     st.caption("Абсолютная разница: " + fmt(target["absolute_delta"]) + (" п.п." if target["metric_code"] in ("share", "plan_execution") else " " + unit)
-               + " · MAD (диагностика): " + fmt(target["robust_score"])
+               + " · Робастная оценка (диагностика): " + fmt(target["robust_score"])
                + " · Денежное отклонение, ₽ (не экономия): " + fmt(target["money_impact_rub"]))
     with st.expander("Территориальная сопоставимость и параметры запуска"):
         table(db.read(q.SCOPE, target["run_id"], target["region_id"], target["year"]))
@@ -161,7 +161,7 @@ def detail(db, target, run, show_peers=True):
     st.subheader("Сопоставимые регионы")
     peers = db.read(q.PEERS, target["observation_id"], target["analysis_run_id"])
     validate_peers(target, peers)
-    st.caption("Ранг и расстояния сохранены при расчёте DMT; peer_distance — в модели, reference_distance — в общем пространстве NC.")
+    st.caption("Ранг и расстояния сохранены при расчёте: в выбранной модели и в общем пространстве NC.")
     if target["decision"] not in ("signal", "no_signal"):
         st.warning("Список может быть неполным и диагностическим; это не полноценный эталон.")
     table(peers)
@@ -172,7 +172,46 @@ def detail(db, target, run, show_peers=True):
                           format_func=lambda k: f"{'Цель' if k == target['observation_id'] else 'Аналог'} · {options[k]['region_name']} · {k}",
                           key=f"lineage_{target['observation_id']}")
     lineage(db, options[chosen])
-    st.caption("Observed batch/row — наблюдение в принятой загрузке; origin batch/row — первое появление версии. SHA-256 относится к observed batch. Файл/строка доступны по этим идентификаторам, сырой STAGE не выдаётся BI-роли.")
+    st.caption("Пакет и строка наблюдения относятся к принятой загрузке; исходный пакет и строка — к первому появлению версии. SHA-256 относится к пакету наблюдения.")
+
+
+def temporal(db, run, region, section, metric):
+    st.header("Временные паттерны")
+    rows = db.read(q.TEMPORAL, run["analysis_run_id"], region, section, metric)
+    if len(rows) != 4 or {r["year"] for r in rows} != {2021, 2022, 2023, 2024}:
+        raise ContractError("Неполный временной ряд.")
+    st.caption("Эталон — предыдущий год. За 2021 год предыдущего наблюдения нет. Номинальные суммы не скорректированы на инфляцию.")
+    label, unit = METRICS[metric]
+    data = [{"Год": str(r["year"]), "Факт": r["metric_value"], "Эталон": r["baseline_value"]} for r in rows]
+    chart(px.line(pd.DataFrame(data), x="Год", y=["Факт", "Эталон"], markers=True, labels={"value": unit, "variable": "Ряд"}))
+    table(rows)
+
+
+def robustness(db, runs, metric):
+    st.header("Устойчивость результатов")
+    kind = st.radio("Тип сигнала", ["structural", "temporal"], format_func=lambda x: {"structural":"Структурный","temporal":"Временной"}[x], horizontal=True)
+    rows = db.read(q.SENSITIVITY, runs["NC"]["analysis_run_id"], metric, kind)
+    if len(rows) != 20:
+        raise ContractError("Ожидалось 20 аналитических сценариев.")
+    primary = {r["analysis_run_id"] for r in runs.values()}
+    data = [{"Сценарий": str(r["analysis_run_id"]), "Модель": r["model_code"],
+             "Тип": "Основной" if r["analysis_run_id"] in primary else "Дополнительный",
+             "Доля сигналов, %": 100 * (r["above"] + r["below"]) / r["evaluable"] if r["evaluable"] else None} for r in rows]
+    chart(px.bar(data, x="Сценарий", y="Доля сигналов, %", color="Модель", facet_row="Тип"))
+    st.caption("Доля среди оцениваемых наблюдений. Сценарии не суммируются; сравнение числа сигналов не измеряет их совпадение.")
+    table(rows)
+
+
+def profiles(db, run):
+    st.subheader("Профили кластеров")
+    rows = db.read(q.PROFILES, run["model_id"])
+    if rows:
+        data = [{"Кластер": str(r["cluster_no"]), "Признак": str(r["indicator_id"]),
+                 "Среднее стандартизованное значение": float(r["mean_standardized"])} for r in rows if r["mean_standardized"] is not None]
+        if data:
+            chart(px.bar(data, x="Признак", y="Среднее стандартизованное значение", color="Кластер", barmode="group"))
+    table(rows)
+    st.caption("Стандартизованные значения безразмерны; коды признаков соответствуют справочнику DDS.")
 
 
 def run_app(db):
@@ -197,9 +236,11 @@ def run_app(db):
     if st.session_state.page == PAGES[0]:
         overview(db, run, year, region, sections)
         return
-    if st.session_state.page in (PAGES[3], PAGES[4]):
-        st.header(st.session_state.page)
-        st.info("Запланировано на следующий этап. В этом PR реализуется первый сквозной сценарий; данные не подменяются фиктивными графиками.")
+    if st.session_state.page == PAGES[3]:
+        temporal(db, run, region, section, metric)
+        return
+    if st.session_state.page == PAGES[4]:
+        robustness(db, runs, metric)
         return
     signals = db.read(q.SIGNALS, run["analysis_run_id"], year, region, metric)
     if len(signals) != 14 or len({s["section_code"] for s in signals}) != 14:
@@ -213,6 +254,8 @@ def run_app(db):
         chart(px.bar(display[::-1], x="Отклонение, %", y="Раздел", color="Решение",
                      orientation="h", color_discrete_map=COLORS, hover_data=["Статус"]).add_vline(x=0))
         table(display)
+    if st.session_state.page == PAGES[1]:
+        profiles(db, run)
     detail(db, target, run, show_peers=st.session_state.page == PAGES[1])
 
 
