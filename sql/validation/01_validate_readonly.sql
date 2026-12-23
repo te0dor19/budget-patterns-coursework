@@ -1,8 +1,8 @@
 -- PostgreSQL 18 / pgAdmin. Replace both 0 IDs before F5.
 -- Only SELECTs, transaction READ ONLY; no layer or model writes.
 BEGIN READ ONLY;
-SET LOCAL budget_validation.nc_id = '0';
-SET LOCAL budget_validation.ncf_id = '0';
+SET LOCAL budget_validation.nc_id = '3';
+SET LOCAL budget_validation.ncf_id = '4';
 DO $$
 DECLARE n bigint := current_setting('budget_validation.nc_id')::bigint;
         f bigint := current_setting('budget_validation.ncf_id')::bigint;
