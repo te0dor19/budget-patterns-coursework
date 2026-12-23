@@ -1,0 +1,26 @@
+PASS directional all 2
+PASS directional metric 10
+PASS directional section_code+year+metric 560
+PASS rates 1120
+PASS persistence 280
+PASS peers 10 151690
+PASS profiles 39
+PASS silhouette 170
+PASS sensitivity primary rows / version and status isolation 20
+SQLite EXPLAIN QUERY PLAN (not PostgreSQL):
+(2, 0, 0, 'CO-ROUTINE lagged')
+(6, 2, 0, 'CO-ROUTINE (subquery-8)')
+(9, 6, 0, 'MATERIALIZE obs')
+(12, 9, 0, 'MATERIALIZE runs')
+(16, 12, 55, 'SEARCH a USING INTEGER PRIMARY KEY (rowid=?)')
+(34, 12, 45, 'SEARCH c USING INTEGER PRIMARY KEY (rowid=?)')
+(53, 9, 25, 'SCAN r')
+(55, 9, 56, 'SEARCH o USING COVERING INDEX obsgrain (analysis_run_id=?)')
+(61, 9, 45, 'SEARCH m USING INTEGER PRIMARY KEY (rowid=?)')
+(84, 6, 58, 'SCAN o')
+(86, 6, 62, 'SEARCH v USING INDEX sqlite_autoindex_signal_result_1 (observation_id=?)')
+(138, 6, 0, 'USE TEMP B-TREE FOR ORDER BY')
+(172, 2, 91, 'SCAN (subquery-8)')
+(269, 0, 91, 'SCAN lagged')
+(276, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+PASS: 7 query outputs on historical prepared fixtures; PostgreSQL 18 runtime/plan not tested.

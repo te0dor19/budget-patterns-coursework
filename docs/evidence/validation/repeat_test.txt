@@ -1,0 +1,1 @@
+PASS 19 / 19 byte-identical artifacts (two complete offline runs; SHA256 comparison). SQL NOT EXECUTED.
