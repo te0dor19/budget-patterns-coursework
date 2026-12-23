@@ -10,5 +10,6 @@ GRANT SELECT ON dds.load_run, dds.clustering_model, dds.dim_region,
 GRANT SELECT ON dmt.analysis_run, dmt.metric_observation, dmt.signal_result,
  dmt.signal_reference_member, dmt.v_expense_metrics, dmt.v_structural_signals
  TO budget_dashboard;
+GRANT SELECT ON dmt.v_temporal_signals, dmt.v_cluster_profile, dmt.dim_metric TO budget_dashboard;
 ALTER ROLE budget_dashboard IN DATABASE budget_patterns SET default_transaction_read_only = on;
 COMMIT;
