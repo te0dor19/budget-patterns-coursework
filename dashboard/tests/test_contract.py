@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import MagicMock
 
 from contract import (ContractError, validate_runs, direction, fmt, summarize_totals,
-                      validate_peers, lineage_keys)
+                      validate_peers, lineage_keys, directional_agreement)
 from db import Reader
 import queries
 
@@ -100,6 +100,21 @@ class ContractTests(unittest.TestCase):
         db.conn.cursor.return_value.__enter__.return_value.execute.assert_called_once_with(
             queries.SIGNALS, (3, 2024, "R033", "share"))
 
+    def test_directional_agreement_joint_domain(self):
+        def row(a, b, da=None, db=None):
+            return dict(nc_decision=a, ncf_decision=b, nc_delta=da, ncf_delta=db)
+        stats = directional_agreement([
+            row("signal", "signal", 20, 25), row("signal", "signal", 20, -30),
+            row("signal", "no_signal", 20, 0), row("no_signal", "signal", 0, -20),
+            row("no_signal", "no_signal", 0, 0),
+            row("signal", "not_evaluable", 20), row("diagnostic", "signal", None, 25),
+        ])
+        self.assertEqual(stats, dict(joint=5, same=1, opposite=1, nc_only=1,
+                                    ncf_only=1, neither=1, union=4, jaccard=.25))
+        self.assertIsNone(directional_agreement([row("no_signal", "no_signal")])["jaccard"])
+        with self.assertRaises(ContractError):
+            directional_agreement([row("signal", "signal", None, 20)])
+
     def test_total_and_signal_grain(self):
         self.assertIn("section_code='TOTAL'", queries.TOTALS)
         self.assertIn("NOT b.is_total", queries.SECTIONS)
@@ -110,3 +125,4 @@ class ContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
