@@ -112,20 +112,27 @@ JOIN dmt.signal_result s USING(observation_id)
 WHERE a.status='success' AND a.code_commit=anchor.code_commit
  AND a.method_version=anchor.method_version
  AND a.params->>'reference_model_id'=anchor.params->>'reference_model_id'
- AND m.metric_code=%s AND s.signal_type=%s
+ AND m.metric_code=%s AND m.metric_version='v1' AND s.signal_type=%s AND o.budget_type_id=1
 GROUP BY 1,2,3,4,5 ORDER BY 1
 """
 ALLOWLIST += (TEMPORAL, PROFILES, SENSITIVITY)
 
 COMPARE = """
-SELECT a.region_id,a.year,a.section_code,a.metric_code,
- a.decision AS nc_decision,b.decision AS ncf_decision,
- a.relative_delta_pct AS nc_delta,b.relative_delta_pct AS ncf_delta
-FROM dmt.v_all_signals a JOIN dmt.v_all_signals b
- ON (a.region_id,a.year,a.budget_type_id,a.section_code,a.metric_id,a.signal_type)
- = (b.region_id,b.year,b.budget_type_id,b.section_code,b.metric_id,b.signal_type)
-WHERE a.analysis_run_id=%s AND b.analysis_run_id=%s AND a.metric_code=%s
- AND a.signal_type=%s AND a.budget_type_id=1
+SELECT o.region_id,o.year,o.section_code,m.metric_code,
+ max(s.decision) FILTER (WHERE p.model_code='NC') AS nc_decision,
+ max(s.decision) FILTER (WHERE p.model_code='NCF') AS ncf_decision,
+ max(s.relative_delta_pct) FILTER (WHERE p.model_code='NC') AS nc_delta,
+ max(s.relative_delta_pct) FILTER (WHERE p.model_code='NCF') AS ncf_delta
+FROM (VALUES (%s::bigint,'NC'),(%s::bigint,'NCF')) p(analysis_run_id,model_code)
+JOIN dmt.metric_observation o USING(analysis_run_id)
+JOIN dmt.dim_metric m USING(metric_id)
+JOIN dmt.signal_result s USING(observation_id)
+WHERE m.metric_code=%s AND m.metric_version='v1'
+ AND s.signal_type=%s AND o.budget_type_id=1
+GROUP BY o.region_id,o.year,o.section_code,m.metric_code
+HAVING count(*)=2
+ AND count(*) FILTER (WHERE p.model_code='NC')=1
+ AND count(*) FILTER (WHERE p.model_code='NCF')=1
 """
 HEATMAP = """
 SELECT region_id,region_name,section_code,section_name,relative_delta_pct,decision
@@ -133,3 +140,4 @@ FROM dmt.v_structural_signals
 WHERE analysis_run_id=%s AND year=%s AND metric_code=%s AND budget_type_id=1
 """
 ALLOWLIST += (COMPARE, HEATMAP)
+
