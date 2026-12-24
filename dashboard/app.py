@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from contract import (ContractError, METRICS, DECISIONS, direction, fmt,
-                      summarize_totals, validate_peers, lineage_keys)
+                      summarize_totals, validate_peers, lineage_keys, directional_agreement)
 from db import snapshot
 import queries as q
 
@@ -203,13 +203,18 @@ def robustness(db, runs, metric):
     pairs = db.read(q.COMPARE, runs["NC"]["analysis_run_id"], runs["NCF"]["analysis_run_id"], metric, kind)
     if len(pairs) != 4760 or len({(r["region_id"],r["year"],r["section_code"]) for r in pairs}) != 4760:
         raise ContractError("Неполное сопоставление моделей.")
-    union = [r for r in pairs if "signal" in (r["nc_decision"], r["ncf_decision"])]
-    both = [r for r in union if r["nc_decision"] == r["ncf_decision"] == "signal"]
-    same = [r for r in both if r["nc_delta"] * r["ncf_delta"] > 0]
-    a,b = st.columns(2)
-    a.metric("Коэффициент Жаккара", fmt(len(both)/len(union), 3) if union else "Не определён")
-    b.metric("Совпадение направлений, %", fmt(100*len(same)/len(both)) if both else "Не определено")
-    st.caption(f"Объединение сигналов: {len(union)}; пересечение: {len(both)}. Неоцениваемые наблюдения не считаются сигналами.")
+    stats = directional_agreement(pairs)
+    a,b,c = st.columns(3)
+    a.metric("Направленный коэффициент Жаккара", fmt(stats["jaccard"], 3))
+    b.metric("Совместно оцениваются", f"{stats['joint']} / {len(pairs)}")
+    c.metric("Противоположные направления", str(stats["opposite"]))
+    labels = {"same": "Одинаковое направление", "opposite": "Противоположное направление",
+              "nc_only": "Только NC", "ncf_only": "Только NCF", "neither": "Нет сигнала в обеих моделях"}
+    table([{"Категория": label, "Число": stats[key]} for key, label in labels.items()])
+    st.caption(f"Объединение сигналов: {stats['union']}. Совпадение направления делится на объединение "
+               "сигналов только среди совместно оцениваемых наблюдений. При пустом объединении коэффициент не определён.")
+    if kind == "temporal":
+        st.caption("Совпадение временных результатов следует из устройства метода и не является независимой валидацией.")
 
 
 def profiles(db, run):
@@ -295,3 +300,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
