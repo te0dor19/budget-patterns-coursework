@@ -87,3 +87,31 @@ def lineage_keys(row):
         yield "TOTAL (знаменатель)", "TOTAL", row["total_ods_version_id"]
     if row["metric_code"] == "per_capita":
         yield "Население (знаменатель)", None, row["population_ods_version_id"]
+
+
+
+def directional_agreement(pairs):
+    """Compare stored decisions only on the jointly evaluable domain."""
+    counts = dict(joint=0, same=0, opposite=0, nc_only=0, ncf_only=0, neither=0)
+    for row in pairs:
+        a, b = row["nc_decision"], row["ncf_decision"]
+        if a not in DECISIONS or b not in DECISIONS:
+            raise ContractError("Неизвестное решение модели.")
+        for decision, delta in ((a, row["nc_delta"]), (b, row["ncf_delta"])):
+            if decision == "signal" and (delta is None or delta == 0):
+                raise ContractError("Некорректное направление сигнала.")
+        if a not in ("signal", "no_signal") or b not in ("signal", "no_signal"):
+            continue
+        counts["joint"] += 1
+        if a == b == "signal":
+            key = "same" if (row["nc_delta"] > 0) == (row["ncf_delta"] > 0) else "opposite"
+        elif a == "signal":
+            key = "nc_only"
+        elif b == "signal":
+            key = "ncf_only"
+        else:
+            key = "neither"
+        counts[key] += 1
+    counts["union"] = counts["joint"] - counts["neither"]
+    counts["jaccard"] = counts["same"] / counts["union"] if counts["union"] else None
+    return counts
