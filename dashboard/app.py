@@ -200,6 +200,16 @@ def robustness(db, runs, metric):
     chart(px.bar(data, x="Сценарий", y="Доля сигналов, %", color="Модель", facet_row="Тип"))
     st.caption("Доля среди оцениваемых наблюдений. Сценарии не суммируются; сравнение числа сигналов не измеряет их совпадение.")
     table(rows)
+    pairs = db.read(q.COMPARE, runs["NC"]["analysis_run_id"], runs["NCF"]["analysis_run_id"], metric, kind)
+    if len(pairs) != 4760 or len({(r["region_id"],r["year"],r["section_code"]) for r in pairs}) != 4760:
+        raise ContractError("Неполное сопоставление моделей.")
+    union = [r for r in pairs if "signal" in (r["nc_decision"], r["ncf_decision"])]
+    both = [r for r in union if r["nc_decision"] == r["ncf_decision"] == "signal"]
+    same = [r for r in both if r["nc_delta"] * r["ncf_delta"] > 0]
+    a,b = st.columns(2)
+    a.metric("Коэффициент Жаккара", fmt(len(both)/len(union), 3) if union else "Не определён")
+    b.metric("Совпадение направлений, %", fmt(100*len(same)/len(both)) if both else "Не определено")
+    st.caption(f"Объединение сигналов: {len(union)}; пересечение: {len(both)}. Неоцениваемые наблюдения не считаются сигналами.")
 
 
 def profiles(db, run):
@@ -254,6 +264,17 @@ def run_app(db):
         chart(px.bar(display[::-1], x="Отклонение, %", y="Раздел", color="Решение",
                      orientation="h", color_discrete_map=COLORS, hover_data=["Статус"]).add_vline(x=0))
         table(display)
+        with st.expander("Тепловая карта регионов"):
+            rows = db.read(q.HEATMAP, run["analysis_run_id"], year, metric)
+            if len(rows) != 1190:
+                raise ContractError("Неполная матрица регионов.")
+            frame = pd.DataFrame(rows)
+            frame["relative_delta_pct"] = pd.to_numeric(frame["relative_delta_pct"], errors="coerce")
+            frame.loc[~frame["decision"].isin(["signal","no_signal"]), "relative_delta_pct"] = float("nan")
+            matrix = frame.pivot(index="region_name", columns="section_code", values="relative_delta_pct")
+            chart(px.imshow(matrix, aspect="auto", color_continuous_scale="RdBu_r", color_continuous_midpoint=0, labels={"color":"Отклонение, %"}).update_layout(height=1100))
+            st.caption("Пустая ячейка — не оценивается. Коды разделов раскрыты в таблице ниже.")
+            table(rows)
     if st.session_state.page == PAGES[1]:
         profiles(db, run)
     detail(db, target, run, show_peers=st.session_state.page == PAGES[1])
